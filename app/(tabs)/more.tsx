@@ -15,6 +15,7 @@ import {
   Trophy,
   Share2,
   ShoppingBag,
+  Download,
 } from 'lucide-react-native';
 import React, { useState } from 'react';
 import {
@@ -148,7 +149,7 @@ export default function MoreScreen() {
 
           {/* Marketplace Card */}
           <View style={styles.section}>
-            <Pressable 
+            <Pressable
               style={styles.marketplaceCard}
               onPress={openMarketplace}
             >
@@ -158,6 +159,25 @@ export default function MoreScreen() {
                   <Text style={styles.marketplaceTitle}>Marketplace</Text>
                   <Text style={styles.marketplaceDescription}>
                     Discover, shop and equip yourself with all you need for your swimming experience.
+                  </Text>
+                </View>
+                <ChevronRight size={20} color={Colors.text.light} />
+              </View>
+            </Pressable>
+          </View>
+
+          {/* Downloads Card */}
+          <View style={styles.section}>
+            <Pressable
+              style={styles.marketplaceCard}
+              onPress={() => router.push('/downloads' as any)}
+            >
+              <View style={styles.marketplaceCardContent}>
+                <Download size={24} color={Colors.primary.turquoise} />
+                <View style={styles.marketplaceTextContainer}>
+                  <Text style={styles.marketplaceTitle}>Downloads</Text>
+                  <Text style={styles.marketplaceDescription}>
+                    Manage your offline videos and watch lessons anywhere.
                   </Text>
                 </View>
                 <ChevronRight size={20} color={Colors.text.light} />
@@ -186,7 +206,7 @@ export default function MoreScreen() {
                 icon={<Trophy size={20} color={Colors.accent.warning} />}
                 title="Challenges"
                 subtitle="Join competitions and earn rewards"
-                onPress={() => {}}
+                onPress={() => router.push('/challenges' as any)}
               />
               <View style={styles.divider} />
               <SettingItem
@@ -541,6 +561,44 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '400' as const,
     color: Colors.text.secondary,
+    lineHeight: 20,
+  },
+  subscriptionCard: {
+    backgroundColor: Colors.primary.turquoise,
+    borderRadius: 20,
+    shadowColor: Colors.ui.shadow,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    elevation: 8,
+  },
+  subscriptionCardContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 20,
+  },
+  subscriptionIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  subscriptionTextContainer: {
+    flex: 1,
+    marginLeft: 16,
+  },
+  subscriptionTitle: {
+    fontSize: 18,
+    fontWeight: '700' as const,
+    color: Colors.text.white,
+    marginBottom: 4,
+  },
+  subscriptionDescription: {
+    fontSize: 14,
+    fontWeight: '400' as const,
+    color: 'rgba(255, 255, 255, 0.9)',
     lineHeight: 20,
   },
 });
